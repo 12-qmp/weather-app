@@ -1,0 +1,205 @@
+/* WeatherInfo.css
+   Restored layout + theme-friendly colors (use CSS variables in App.css)
+*/
+
+.weather-container {
+  text-align: center;
+  margin-top: 10px;
+  width: 1100px;
+  padding: 25px 20px;
+  border-radius: 5px;
+  background: var(--bg-overlay); /* was rgba(255,255,255,0.3) */
+  box-shadow: 0 8px 20px rgba(65,49,67,0.18); /* subtle shadow */
+  color: var(--text-color); /* was rgb(65,49,67) */
+  backdrop-filter: blur(15px);
+  margin-inline: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease,
+              transform 0.2s ease;
+}
+
+/* Temperature styling */
+.temp {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-color); /* preserve emphasis, theme-aware */
+  margin: 0;
+}
+
+/* Short description */
+.description {
+  text-transform: capitalize;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Details container */
+.details {
+  text-align: left;
+  margin-top: 15px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  display: flex;
+  justify-content: space-evenly;
+  gap: 10px; /* allow small spacing for narrow screens */
+  flex-wrap: wrap; /* keep layout stable on small screens */
+}
+
+/* Individual detail boxes */
+.details p {
+  margin: 7px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.18); /* light card look that works in both themes */
+  color: var(--text-color);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  min-width: 140px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+}
+
+/* hover effect retained */
+.details p:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* small hover of main card (kept gentle) */
+.weather-container:hover {
+  transform: translateY(-3px);
+}
+
+/* Country / city top box */
+.country-box{
+  text-align: center;
+  width: 910px;
+  margin-top: 40px;
+  border-radius: 25px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent; /* keep background clean (app-bg handles overlay) */
+  color: var(--text-color);
+  padding: 8px 18px;
+  transition: color 0.25s ease;
+}
+
+/* Left part inside country box */
+.country-box div{
+  background-color: var(--bg-overlay);
+  border-radius: 6px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-left: 300px;
+  margin-top: 20px;
+  padding: 0px 20px;
+}
+
+/* Home icon sizing */
+.home-icon {
+  font-size: 28px;
+  color: var(--text-color);
+}
+
+
+.Timezone{
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 10px;
+  font-size: 15px;
+  color: var(--text-color);
+}
+
+.Timezone p{
+  padding-right: 36px;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Middle info layout (icon + temp + desc) */
+.middle-info{
+  display: flex;
+  margin-left: 210px;
+  align-items: center;
+  margin-top: 40px; 
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+/* Icon box */
+.middle-info .I-box{
+  height: 100px;
+  width: 100px;
+  overflow: hidden;
+  margin-right: 15px;
+  margin-top: 20px;
+}
+
+/* Weather icon: circular, center crop, glow */
+.middle-info .I-box .weather-icon{
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.45);
+  box-shadow: 0 0 12px rgba(255,255,255,0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* keep hover effect present */
+.weather-icon:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 20px rgba(255,255,255,0.28);
+}
+
+/* Temperature big style in middle column */
+.middle-info .T-box .temp{
+  font-size: 80px;
+  font-weight: 500;
+  padding-top: 20px;
+  padding-left: 0px;
+  color: var(--text-color);
+  margin: 0;
+}
+
+/* Right column in middle group */
+.middle-info .TFL-box{
+  padding-left: 45px;
+  padding-top: 25px;
+  text-align: left;
+}
+
+/* Description in the TFL box */
+.middle-info .TFL-box .description{
+  margin-bottom: 2px;
+  font-weight: bolder;
+  color: var(--text-color);
+  font-size: 25px;
+}
+
+/* Responsive adjustments - keep layout intact for smaller widths */
+@media (max-width: 1000px) {
+  .weather-container, .country-box {
+    width: calc(100% - 40px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .middle-info {
+    flex-direction: column;
+    margin-left: 0;
+    align-items: center;
+    gap: 10px;
+  }
+  .middle-info .TFL-box { padding-left: 0; padding-top: 10px; text-align: center; }
+  .details { justify-content: center; }
+  .details p { min-width: 120px; }
+}

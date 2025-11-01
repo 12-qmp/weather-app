@@ -1,0 +1,70 @@
+.sunpath-container {
+  text-align: center;
+  margin-top: 10px;
+  width: 1100px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.28); /* Glass effect */
+  backdrop-filter: blur(18px) saturate(160%) contrast(90%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%) contrast(90%);
+  box-shadow: 0 8px 20px rgba(65,49,67,0.5);
+  color: rgb(65,49,67);
+  margin-inline: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: all 0.35s ease-in-out;
+  border: 1px solid rgba(255,255,255,0.4); /* Border enhances glass look */
+}
+
+/* Theme Variable Controls */
+.light-mode {
+  --sun-color: #FFD700;
+  --sun-stroke: #fff;
+  --stroke-color: #ff69b4;
+  --bg-color: rgba(255, 255, 255, 0.28);
+  --text-color: rgb(65,49,67);
+}
+
+.dark-mode {
+  --sun-color: #ffa600;
+  --sun-stroke: #222;
+  --stroke-color: #b4d4ff;
+  --bg-color: rgba(20, 20, 30, 0.38);
+  --text-color: #f8f8f8;
+}
+
+.sunpath-container.light-mode,
+.sunpath-container.dark-mode {
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Sun curve */
+svg path {
+  stroke: var(--stroke-color) !important;
+  stroke-width: 3px;
+  stroke-dasharray: 6,6;
+}
+
+/* Sun Glow */
+svg circle {
+  fill: var(--sun-color) !important;
+  stroke: var(--sun-stroke) !important;
+  stroke-width: 3px;
+  filter: drop-shadow(0px 0px 6px var(--sun-color));
+}
+
+/* Text */
+.weekday-label,
+.sun-times-xs h2,
+.sun-times-xs h3 {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.sun-times-xs {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 6px;
+}

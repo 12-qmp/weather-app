@@ -1,0 +1,49 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🌞 Light Theme (default values in :root) */
+:root {
+  --bg-overlay: rgba(255, 255, 255, 0.3);
+  --text-color: #000;
+}
+
+/* 🌙 Dark Theme */
+.dark-theme {
+  --bg-overlay: rgba(0, 0, 0, 0.55);
+  --text-color: #fff;
+}
+
+.app-bg {
+  background-image: url("./assets/weather.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  min-height: 100vh;
+  overflow-x: hidden;
+  backdrop-filter: blur(4px);
+  background-color: var(--bg-overlay);
+  color: var(--text-color);
+  transition: all 0.3s ease-in-out;
+}
+
+:root {
+  --bg-overlay: rgba(255,255,255,0.35);
+  --text-color: rgb(65,49,67);
+  --accent-color: #ff69b4;
+}
+
+.dark-mode {
+  --bg-overlay: rgba(20,20,30,0.55);
+  --text-color: #fff;
+  --accent-color: #77aaff;
+}
+
+.light-mode {
+  --bg-overlay: rgba(255,255,255,0.35);
+  --text-color: rgb(47,47,71);
+  --accent-color: #ff69b4;
+}
