@@ -96,6 +96,6 @@
     margin-inline: auto;
   }
   .forecast-scroll {
-    justify-content: center;
+    justify-content: left;
   }
 }

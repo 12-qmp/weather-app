@@ -203,3 +203,10 @@
   .details { justify-content: center; }
   .details p { min-width: 120px; }
 }
+
+@media (max-width: 480px){
+  .country-box div{
+    margin-left: 0;
+    margin-left: 15%;
+  }
+}

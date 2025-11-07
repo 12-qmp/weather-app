@@ -1,7 +1,8 @@
 .sunpath-container {
   text-align: center;
   margin-top: 10px;
-  width: 1100px;
+  max-width: 1100px;
+  width: 100%;
   padding: 20px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.28); /* Glass effect */
@@ -42,7 +43,7 @@
 /* Sun curve */
 svg path {
   stroke: var(--stroke-color) !important;
-  stroke-width: 3px;
+  stroke-width: 4px;
   stroke-dasharray: 6,6;
 }
 
@@ -68,3 +69,33 @@ svg circle {
   justify-content: space-between;
   padding: 4px 6px;
 }
+
+@media (max-width: 480px){
+
+  .sunpath-container{
+    width: 95%;
+    padding: 12px;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .sun-times-xs {
+    flex-direction: row;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .sun-times-xs h2 {
+    font-size: 20px;
+  }
+
+  .sun-times-xs h3 {
+    font-size: 13px;
+  }
+}
+
+
+

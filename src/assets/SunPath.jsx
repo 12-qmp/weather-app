@@ -35,7 +35,7 @@ const SunPath = ({ weatherData, theme }) => {
     <div className={`sunpath-container ${theme}-mode`}>
       <p className="weekday-label">{weekday}</p>
 
-      <svg width="800" height="150">
+      <svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid meet">
         <defs>
           <filter id="glow">
             <feGaussianBlur stdDeviation="4" result="blur" />
